@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Solo se cargan recursos del propio sitio: sin scripts ni estilos externos o en línea. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Calcula tu media ponderada y la nota que necesitas para aprobar cada asignatura.">
+  <title>NotaCalc · Calculadora de notas ponderadas</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>NotaCalc</h1>
+    <p>Calcula tu media ponderada y la nota que necesitas para aprobar.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="titulo-nueva-asignatura">
+      <h2 id="titulo-nueva-asignatura">Nueva asignatura</h2>
+      <form id="form-asignatura" class="fila-formulario" novalidate>
+        <div class="campo campo-ancho">
+          <label for="nombre-asignatura">Nombre de la asignatura</label>
+          <input id="nombre-asignatura" name="nombre" type="text" maxlength="60" autocomplete="off"
+                 placeholder="Por ejemplo, Gestión de proyectos">
+        </div>
+        <button type="submit" class="boton boton-principal">Añadir asignatura</button>
+      </form>
+      <p id="error-asignatura" class="error" role="alert" hidden></p>
+    </section>
+
+    <section aria-labelledby="titulo-asignaturas">
+      <h2 id="titulo-asignaturas">Mis asignaturas</h2>
+      <p id="sin-asignaturas" class="vacio">Todavía no hay asignaturas. Añade la primera con el formulario de arriba.</p>
+      <div id="lista-asignaturas"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>NotaCalc v0.1 · Tus datos no salen de este navegador: la aplicación no tiene servidor ni cuentas.</p>
+    <p>En esta versión los datos se conservan mientras la página está abierta.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

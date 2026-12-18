@@ -1,0 +1,291 @@
+/* NotaCalc · Estilos */
+
+:root {
+  --fondo: #f5f6f8;
+  --superficie: #ffffff;
+  --texto: #1c2430;
+  --texto-suave: #5b6675;
+  --borde: #d5dae1;
+  --principal: #1f5fbf;
+  --principal-oscuro: #184c99;
+  --bien: #1b6e3c;
+  --bien-fondo: #e6f4ea;
+  --mal: #a12622;
+  --mal-fondo: #fbe9e7;
+  --aviso: #7a4d00;
+  --aviso-fondo: #fff4d6;
+  --info-fondo: #e8f0fc;
+  --radio: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.cabecera,
+main,
+.pie {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.cabecera {
+  padding-top: 2rem;
+  padding-bottom: 0.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--principal-oscuro);
+}
+
+h2 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+p {
+  margin: 0.25rem 0;
+}
+
+.cabecera p,
+.pie,
+.vacio {
+  color: var(--texto-suave);
+}
+
+.pie {
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+  font-size: 0.875rem;
+}
+
+/* Paneles y tarjetas */
+
+.panel {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1rem;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.tarjeta {
+  margin-bottom: 1rem;
+}
+
+.tarjeta-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Formularios */
+
+.fila-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1 1 7rem;
+}
+
+.campo-ancho {
+  flex: 3 1 14rem;
+}
+
+label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--superficie);
+  color: inherit;
+  font: inherit;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--principal);
+  outline-offset: 2px;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--mal);
+}
+
+.campo-nota {
+  max-width: 7rem;
+}
+
+.boton {
+  padding: 0.5rem 0.875rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton-principal {
+  background: var(--principal);
+  color: #ffffff;
+}
+
+.boton-principal:hover {
+  background: var(--principal-oscuro);
+}
+
+.boton-secundario {
+  background: var(--superficie);
+  border-color: var(--borde);
+  color: var(--texto);
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+.boton-secundario:hover {
+  border-color: var(--mal);
+  color: var(--mal);
+}
+
+.error {
+  color: var(--mal);
+  font-size: 0.875rem;
+}
+
+.error-formulario {
+  flex-basis: 100%;
+}
+
+/* Tabla de evaluaciones */
+
+.tabla-contenedor {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+  vertical-align: middle;
+}
+
+thead th {
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+
+tbody th {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+/* Resumen */
+
+.resumen:not(:empty) {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borde);
+}
+
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 0 0 0.75rem;
+}
+
+.datos dt {
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+
+.datos dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.mensaje {
+  margin: 0.5rem 0 0;
+  padding: 0.625rem 0.75rem;
+  border-radius: 6px;
+}
+
+.mensaje-info {
+  background: var(--info-fondo);
+}
+
+.mensaje-bien {
+  background: var(--bien-fondo);
+  color: var(--bien);
+}
+
+.mensaje-mal {
+  background: var(--mal-fondo);
+  color: var(--mal);
+}
+
+.mensaje-aviso {
+  background: var(--aviso-fondo);
+  color: var(--aviso);
+}
+
+.mensaje-neutro {
+  background: var(--fondo);
+  color: var(--texto-suave);
+}
+
+/* Texto visible solo para lectores de pantalla */
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
