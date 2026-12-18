@@ -3,7 +3,7 @@
 Calculadora web de notas ponderadas. Práctica de gestión ágil con Scrum de la asignatura Gestión de proyectos (Grado en Ingeniería Informática, 3er curso online).
 
 - **Aplicación publicada:** pendiente (HU5)
-- **Tablero del proyecto (Product Backlog y sprints):** https://github.com/users/Sulfuracion/projects/NUMERO
+- **Tablero del proyecto (Product Backlog y sprints):** https://github.com/users/Sulfuracion/projects/6
 
 ## Product Goal
 
