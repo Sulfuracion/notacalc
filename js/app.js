@@ -2,10 +2,15 @@
 // Todo el contenido que escribe el usuario se muestra con textContent, nunca con innerHTML,
 // para que un nombre con etiquetas HTML se vea como texto y no se ejecute.
 //
-// Estado de esta base: se pueden añadir y eliminar asignaturas.
-// Pendiente en el Sprint 1: evaluaciones (HU1), media (HU2), aviso de pesos (HU3) y nota necesaria (HU4).
+// Estado de esta base: se pueden añadir y eliminar asignaturas y evaluaciones (HU1).
+// Pendiente en el Sprint 1: media (HU2), aviso de pesos (HU3) y nota necesaria (HU4).
 
-import { validarNombre } from './calc.js';
+import {
+  LONGITUD_MAX_NOMBRE,
+  validarNombre,
+  validarNota,
+  validarPeso,
+} from './calc.js';
 
 // Estado de la aplicación. Vive solo en memoria (el guardado en el navegador es la HU6).
 const estado = {
@@ -50,6 +55,11 @@ function nuevoId() {
   return id;
 }
 
+/** Formatea un número para mostrarlo en campos y porcentajes con coma decimal. */
+function formatearNumeroEntrada(valor) {
+  return String(valor).replace('.', ',');
+}
+
 // ---------------------------------------------------------------------------
 // Asignaturas
 // ---------------------------------------------------------------------------
@@ -80,6 +90,250 @@ function pintarLista() {
   listaAsignaturas.replaceChildren(...estado.asignaturas.map(crearTarjeta));
 }
 
+// ---------------------------------------------------------------------------
+// Evaluaciones
+// ---------------------------------------------------------------------------
+
+function eliminarEvaluacion(idAsignatura, idEvaluacion) {
+  const asignatura = estado.asignaturas.find((item) => item.id === idAsignatura);
+  if (!asignatura) return;
+  asignatura.evaluaciones = asignatura.evaluaciones.filter(
+    (evaluacion) => evaluacion.id !== idEvaluacion,
+  );
+  pintarLista();
+  document.querySelector(`#eval-nombre-${idAsignatura}`)?.focus();
+}
+
+function crearFilaEvaluacion(asignatura, evaluacion) {
+  const fila = crear('tr');
+  const idCampoNota = `nota-${evaluacion.id}`;
+  const idErrorNota = `error-nota-${evaluacion.id}`;
+
+  const celdaNombre = crear('th', {
+    texto: evaluacion.nombre,
+    atributos: { scope: 'row' },
+  });
+
+  const celdaPeso = crear('td', {
+    texto: `${formatearNumeroEntrada(evaluacion.peso)} %`,
+  });
+
+  const celdaNota = crear('td');
+  const etiquetaNota = crear('label', {
+    texto: `Nota de ${evaluacion.nombre}`,
+    clase: 'solo-lectores',
+    atributos: { for: idCampoNota },
+  });
+  const inputNota = crear('input', {
+    clase: 'campo-nota',
+    atributos: {
+      id: idCampoNota,
+      type: 'text',
+      inputmode: 'decimal',
+      autocomplete: 'off',
+      placeholder: 'Pendiente',
+    },
+  });
+  inputNota.value = evaluacion.nota === null ? '' : formatearNumeroEntrada(evaluacion.nota);
+
+  const errorNota = crear('p', {
+    clase: 'error',
+    atributos: { id: idErrorNota, role: 'alert', hidden: '' },
+  });
+
+  inputNota.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Enter') {
+      evento.preventDefault();
+      inputNota.blur();
+    }
+  });
+
+  inputNota.addEventListener('change', () => {
+    const resultado = validarNota(inputNota.value);
+    if (!resultado.ok) {
+      inputNota.setAttribute('aria-invalid', 'true');
+      inputNota.setAttribute('aria-describedby', idErrorNota);
+      mostrarError(errorNota, resultado.error);
+      return;
+    }
+    inputNota.removeAttribute('aria-invalid');
+    inputNota.removeAttribute('aria-describedby');
+    ocultarError(errorNota);
+    evaluacion.nota = resultado.valor;
+    inputNota.value = resultado.valor === null ? '' : formatearNumeroEntrada(resultado.valor);
+  });
+
+  celdaNota.append(etiquetaNota, inputNota, errorNota);
+
+  const celdaAcciones = crear('td');
+  const botonEliminar = crear('button', {
+    texto: 'Eliminar',
+    clase: 'boton boton-secundario',
+    atributos: {
+      type: 'button',
+      'aria-label': `Eliminar ${evaluacion.nombre}`,
+    },
+  });
+  botonEliminar.addEventListener('click', () => eliminarEvaluacion(asignatura.id, evaluacion.id));
+  celdaAcciones.append(botonEliminar);
+
+  fila.append(celdaNombre, celdaPeso, celdaNota, celdaAcciones);
+  return fila;
+}
+
+function crearTablaEvaluaciones(asignatura) {
+  const contenedor = crear('div', { clase: 'tabla-contenedor' });
+  if (asignatura.evaluaciones.length === 0) {
+    contenedor.append(crear('p', {
+      texto: 'Esta asignatura todavía no tiene evaluaciones.',
+      clase: 'vacio',
+    }));
+    return contenedor;
+  }
+
+  const tabla = crear('table');
+  tabla.append(crear('caption', {
+    texto: `Evaluaciones de ${asignatura.nombre}`,
+    clase: 'solo-lectores',
+  }));
+
+  const cabeceraTabla = crear('thead');
+  const filaCabecera = crear('tr');
+  for (const columna of ['Evaluación', 'Peso', 'Nota', 'Acciones']) {
+    filaCabecera.append(crear('th', { texto: columna, atributos: { scope: 'col' } }));
+  }
+  cabeceraTabla.append(filaCabecera);
+
+  const cuerpoTabla = crear('tbody');
+  cuerpoTabla.append(
+    ...asignatura.evaluaciones.map((evaluacion) => crearFilaEvaluacion(asignatura, evaluacion)),
+  );
+
+  tabla.append(cabeceraTabla, cuerpoTabla);
+  contenedor.append(tabla);
+  return contenedor;
+}
+
+function crearFormularioEvaluacion(asignatura) {
+  const idNombre = `eval-nombre-${asignatura.id}`;
+  const idPeso = `eval-peso-${asignatura.id}`;
+  const idNota = `eval-nota-${asignatura.id}`;
+  const idError = `error-eval-${asignatura.id}`;
+
+  const formulario = crear('form', {
+    clase: 'fila-formulario',
+    atributos: { novalidate: '' },
+  });
+
+  const grupoNombre = crear('div', { clase: 'campo campo-ancho' });
+  const inputNombre = crear('input', {
+    atributos: {
+      id: idNombre,
+      name: 'nombre',
+      type: 'text',
+      maxlength: String(LONGITUD_MAX_NOMBRE),
+      autocomplete: 'off',
+      placeholder: 'Por ejemplo, Examen final',
+    },
+  });
+  grupoNombre.append(
+    crear('label', { texto: 'Evaluación', atributos: { for: idNombre } }),
+    inputNombre,
+  );
+
+  const grupoPeso = crear('div', { clase: 'campo' });
+  const inputPeso = crear('input', {
+    atributos: {
+      id: idPeso,
+      name: 'peso',
+      type: 'text',
+      inputmode: 'decimal',
+      autocomplete: 'off',
+      placeholder: '40',
+    },
+  });
+  grupoPeso.append(
+    crear('label', { texto: 'Peso (%)', atributos: { for: idPeso } }),
+    inputPeso,
+  );
+
+  const grupoNota = crear('div', { clase: 'campo' });
+  const inputNota = crear('input', {
+    atributos: {
+      id: idNota,
+      name: 'nota',
+      type: 'text',
+      inputmode: 'decimal',
+      autocomplete: 'off',
+      placeholder: '0 a 10',
+    },
+  });
+  grupoNota.append(
+    crear('label', { texto: 'Nota (opcional)', atributos: { for: idNota } }),
+    inputNota,
+  );
+
+  const botonAnadir = crear('button', {
+    texto: 'Añadir evaluación',
+    clase: 'boton boton-principal',
+    atributos: { type: 'submit' },
+  });
+
+  const errorFormulario = crear('p', {
+    clase: 'error error-formulario',
+    atributos: { id: idError, role: 'alert', hidden: '' },
+  });
+
+  formulario.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+
+    for (const campo of [inputNombre, inputPeso, inputNota]) {
+      campo.removeAttribute('aria-invalid');
+      campo.removeAttribute('aria-describedby');
+    }
+
+    const nombre = validarNombre(inputNombre.value);
+    const peso = validarPeso(inputPeso.value);
+    const nota = validarNota(inputNota.value);
+
+    const validaciones = [
+      { resultado: nombre, campo: inputNombre },
+      { resultado: peso, campo: inputPeso },
+      { resultado: nota, campo: inputNota },
+    ];
+
+    const errores = [];
+    let primerInvalido = null;
+    for (const { resultado, campo } of validaciones) {
+      if (!resultado.ok) {
+        campo.setAttribute('aria-invalid', 'true');
+        campo.setAttribute('aria-describedby', idError);
+        errores.push(resultado.error);
+        if (!primerInvalido) primerInvalido = campo;
+      }
+    }
+
+    if (errores.length > 0) {
+      mostrarError(errorFormulario, errores.join(' '));
+      primerInvalido.focus();
+      return;
+    }
+
+    ocultarError(errorFormulario);
+    asignatura.evaluaciones.push({
+      id: nuevoId(),
+      nombre: nombre.valor,
+      peso: peso.valor,
+      nota: nota.valor,
+    });
+    pintarLista();
+    document.querySelector(`#${idNombre}`)?.focus();
+  });
+
+  formulario.append(grupoNombre, grupoPeso, grupoNota, botonAnadir, errorFormulario);
+  return formulario;
+}
+
 function crearTarjeta(asignatura) {
   const tarjeta = crear('article', { clase: 'panel tarjeta' });
   const idTitulo = `asignatura-${asignatura.id}`;
@@ -96,17 +350,13 @@ function crearTarjeta(asignatura) {
   botonEliminar.addEventListener('click', () => eliminarAsignatura(asignatura.id));
   cabecera.append(botonEliminar);
 
-  // HU1 · Aquí irán la tabla de evaluaciones y el formulario para añadirlas.
-  const contenedorTabla = crear('div', { clase: 'tabla-contenedor' });
-  contenedorTabla.append(crear('p', {
-    texto: 'Esta asignatura todavía no tiene evaluaciones.',
-    clase: 'vacio',
-  }));
+  const contenedorTabla = crearTablaEvaluaciones(asignatura);
+  const formularioEvaluacion = crearFormularioEvaluacion(asignatura);
 
   // HU2, HU3 y HU4 · Aquí irán la media, el aviso de pesos y la nota necesaria.
   const resumen = crear('div', { clase: 'resumen', atributos: { 'aria-live': 'polite' } });
 
-  tarjeta.append(cabecera, contenedorTabla, resumen);
+  tarjeta.append(cabecera, contenedorTabla, formularioEvaluacion, resumen);
   return tarjeta;
 }
 
