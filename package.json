@@ -1,0 +1,15 @@
+{
+  "name": "notacalc",
+  "version": "0.1.0",
+  "description": "Calculadora web de notas ponderadas. Práctica de gestión ágil con Scrum.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run --dir tests --passWithNoTests",
+    "test:watch": "vitest --dir tests"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
