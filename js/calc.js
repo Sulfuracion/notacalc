@@ -56,9 +56,39 @@ export function formatear(valor, decimales = 2) {
 }
 
 // ---------------------------------------------------------------------------
+// HU1 · Validación de evaluaciones
+// ---------------------------------------------------------------------------
+
+/** Valida el peso de una evaluación (mayor que 0 y como máximo 100). */
+export function validarPeso(texto) {
+  const numero = parseNumero(texto);
+  if (Number.isNaN(numero) || numero <= 0 || numero > PESO_TOTAL) {
+    return {
+      ok: false,
+      error: `El peso debe ser un número mayor que 0 y como máximo ${PESO_TOTAL}.`,
+    };
+  }
+  return { ok: true, valor: numero };
+}
+
+/** Valida la nota de una evaluación (entre 0 y 10, o vacía si está pendiente). */
+export function validarNota(texto) {
+  if (typeof texto === 'string' && texto.trim() === '') {
+    return { ok: true, valor: null };
+  }
+  const numero = parseNumero(texto);
+  if (Number.isNaN(numero) || numero < NOTA_MIN || numero > NOTA_MAX) {
+    return {
+      ok: false,
+      error: `La nota debe ser un número entre ${NOTA_MIN} y ${NOTA_MAX}.`,
+    };
+  }
+  return { ok: true, valor: numero };
+}
+
+// ---------------------------------------------------------------------------
 // Pendiente · Sprint 1
 // ---------------------------------------------------------------------------
-// HU1 · validarPeso y validarNota
 // HU2 · mediaPonderada y notaAcumulada
 // HU3 · sumaPesos, pesosSuman100 y diferenciaPesos
 // HU4 · pesoPendiente, redondearArriba y notaNecesaria
