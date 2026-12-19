@@ -4,9 +4,12 @@ import {
   formatear,
   mediaPonderada,
   notaAcumulada,
+  notaNecesaria,
   parseNumero,
+  pesoPendiente,
   pesosSuman100,
   redondear,
+  redondearArriba,
   sumaPesos,
   validarNombre,
   validarNota,
@@ -250,5 +253,123 @@ describe('HU3 · diferenciaPesos', () => {
       { peso: 40, nota: null },
       { peso: 60, nota: null },
     ])).toBe(0);
+  });
+});
+
+describe('HU4 · pesoPendiente', () => {
+  it('suma los pesos de las evaluaciones sin nota', () => {
+    expect(pesoPendiente([
+      { peso: 20, nota: 8 },
+      { peso: 30, nota: null },
+      { peso: 50, nota: null },
+    ])).toBe(80);
+  });
+
+  it('devuelve 0 cuando todo está calificado', () => {
+    expect(pesoPendiente([
+      { peso: 40, nota: 6 },
+      { peso: 60, nota: 8 },
+    ])).toBe(0);
+  });
+});
+
+describe('HU4 · redondearArriba', () => {
+  it('redondea siempre hacia arriba sin subir valores exactos por coma flotante', () => {
+    expect(redondearArriba(6.661)).toBe(6.67);
+    expect(redondearArriba(6.67)).toBe(6.67);
+    expect(redondearArriba(3.3333333)).toBe(3.34);
+    expect(redondearArriba(5)).toBe(5);
+  });
+});
+
+describe('HU4 · notaNecesaria', () => {
+  it('devuelve pesos-invalidos si los pesos no suman 100 o la lista está vacía', () => {
+    expect(notaNecesaria([
+      { peso: 40, nota: 6 },
+      { peso: 40, nota: null },
+    ])).toEqual({ estado: 'pesos-invalidos', nota: null });
+
+    expect(notaNecesaria([
+      { peso: 60, nota: 6 },
+      { peso: 60, nota: null },
+    ])).toEqual({ estado: 'pesos-invalidos', nota: null });
+
+    expect(notaNecesaria([])).toEqual({ estado: 'pesos-invalidos', nota: null });
+  });
+
+  it('calcula la nota necesaria cuando es posible llegar al objetivo', () => {
+    expect(notaNecesaria([
+      { peso: 50, nota: 6 },
+      { peso: 50, nota: null },
+    ])).toEqual({ estado: 'posible', nota: 4 });
+
+    expect(notaNecesaria([
+      { peso: 30, nota: null },
+      { peso: 70, nota: null },
+    ])).toEqual({ estado: 'posible', nota: 5 });
+
+    expect(notaNecesaria([
+      { peso: 20, nota: 5 },
+      { peso: 20, nota: 0 },
+      { peso: 60, nota: null },
+    ])).toEqual({ estado: 'posible', nota: 6.67 });
+
+    expect(notaNecesaria([
+      { peso: 50, nota: 5 },
+      { peso: 25, nota: 0 },
+      { peso: 25, nota: null },
+    ])).toEqual({ estado: 'posible', nota: 10 });
+  });
+
+  it('devuelve asegurada con nota 0 cuando la nota necesaria es 0 o menos', () => {
+    expect(notaNecesaria([
+      { peso: 60, nota: 9 },
+      { peso: 40, nota: null },
+    ])).toEqual({ estado: 'asegurada', nota: 0 });
+
+    expect(notaNecesaria([
+      { peso: 50, nota: 10 },
+      { peso: 50, nota: null },
+    ])).toEqual({ estado: 'asegurada', nota: 0 });
+  });
+
+  it('devuelve imposible con la nota redondeada hacia arriba si hace falta más de un 10', () => {
+    expect(notaNecesaria([
+      { peso: 80, nota: 2 },
+      { peso: 20, nota: null },
+    ])).toEqual({ estado: 'imposible', nota: 17 });
+  });
+
+  it('devuelve aprobada o suspensa cuando no queda nada pendiente', () => {
+    expect(notaNecesaria([
+      { peso: 40, nota: 6 },
+      { peso: 60, nota: 8 },
+    ])).toEqual({ estado: 'aprobada', nota: 7.2 });
+
+    expect(notaNecesaria([
+      { peso: 50, nota: 5 },
+      { peso: 50, nota: 5 },
+    ])).toEqual({ estado: 'aprobada', nota: 5 });
+
+    expect(notaNecesaria([
+      { peso: 40, nota: 3 },
+      { peso: 60, nota: 5 },
+    ])).toEqual({ estado: 'suspensa', nota: 4.2 });
+
+    expect(notaNecesaria([
+      { peso: 100, nota: 4.99 },
+    ])).toEqual({ estado: 'suspensa', nota: 4.99 });
+
+    expect(notaNecesaria([
+      { peso: 50, nota: 4.99 },
+      { peso: 50, nota: 5 },
+    ])).toEqual({ estado: 'aprobada', nota: 5 });
+  });
+
+  it('admite un objetivo distinto de 5', () => {
+    expect(notaNecesaria([
+      { peso: 50, nota: 6 },
+      { peso: 50, nota: null },
+    ], 7)).toEqual({ estado: 'posible', nota: 8 });
   });
 });
