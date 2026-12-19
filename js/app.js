@@ -2,15 +2,20 @@
 // Todo el contenido que escribe el usuario se muestra con textContent, nunca con innerHTML,
 // para que un nombre con etiquetas HTML se vea como texto y no se ejecute.
 //
-// Estado de esta base: asignaturas y evaluaciones (HU1) y media ponderada al instante (HU2).
-// Pendiente en el Sprint 1: aviso de pesos (HU3) y nota necesaria (HU4).
+// Estado de esta base: asignaturas y evaluaciones (HU1), media ponderada (HU2) y aviso de pesos (HU3).
+// Pendiente en el Sprint 1: nota necesaria (HU4).
 
 import {
   LONGITUD_MAX_NOMBRE,
   NOTA_MAX,
+  PESO_TOTAL,
+  diferenciaPesos,
   formatear,
   mediaPonderada,
   notaAcumulada,
+  pesosSuman100,
+  redondear,
+  sumaPesos,
   validarNombre,
   validarNota,
   validarPeso,
@@ -64,6 +69,12 @@ function formatearNumeroEntrada(valor) {
   return String(valor).replace('.', ',');
 }
 
+/** Formatea un porcentaje redondeado a dos decimales sin ceros sobrantes: 80 -> «80 %», 75.5 -> «75,5 %». */
+function formatearPorcentaje(valor) {
+  const redondeado = redondear(valor, 2);
+  return `${formatearNumeroEntrada(redondeado === 0 ? 0 : redondeado)} %`;
+}
+
 // ---------------------------------------------------------------------------
 // Asignaturas
 // ---------------------------------------------------------------------------
@@ -114,7 +125,8 @@ function pintarResumen(contenedor, asignatura) {
   }
 
   const media = mediaPonderada(asignatura.evaluaciones);
-  const acumulada = notaAcumulada(asignatura.evaluaciones);
+  const totalPesos = sumaPesos(asignatura.evaluaciones);
+  const pesosCompletos = pesosSuman100(asignatura.evaluaciones);
 
   const listaDatos = crear('dl', { clase: 'datos' });
   listaDatos.append(
@@ -122,13 +134,39 @@ function pintarResumen(contenedor, asignatura) {
       'Media ponderada',
       media === null ? 'Sin notas todavía' : formatear(media),
     ),
-    crearDatoResumen(
-      'Nota acumulada',
-      `${formatear(acumulada)} de ${NOTA_MAX}`,
-    ),
+  );
+  if (pesosCompletos) {
+    const acumulada = notaAcumulada(asignatura.evaluaciones);
+    listaDatos.append(
+      crearDatoResumen(
+        'Nota acumulada',
+        `${formatear(acumulada)} de ${NOTA_MAX}`,
+      ),
+    );
+  }
+  listaDatos.append(
+    crearDatoResumen('Suma de pesos', formatearPorcentaje(totalPesos)),
   );
 
-  contenedor.replaceChildren(listaDatos);
+  if (pesosCompletos) {
+    contenedor.replaceChildren(listaDatos);
+    return;
+  }
+
+  const diferencia = diferenciaPesos(asignatura.evaluaciones);
+  const sumaTexto = formatearPorcentaje(totalPesos);
+  const diferenciaTexto = formatearPorcentaje(Math.abs(diferencia));
+  const textoAviso =
+    diferencia > 0 || (diferencia === 0 && totalPesos < PESO_TOTAL)
+      ? `Los pesos suman ${sumaTexto}: falta un ${diferenciaTexto} por repartir para llegar al ${PESO_TOTAL} %.`
+      : `Los pesos suman ${sumaTexto}: sobra un ${diferenciaTexto} respecto al ${PESO_TOTAL} %.`;
+
+  const avisoPesos = crear('p', {
+    texto: textoAviso,
+    clase: 'mensaje mensaje-aviso',
+  });
+
+  contenedor.replaceChildren(listaDatos, avisoPesos);
 }
 
 // ---------------------------------------------------------------------------
@@ -410,7 +448,7 @@ function crearTarjeta(asignatura) {
   botonEliminar.addEventListener('click', () => eliminarAsignatura(asignatura.id));
   cabecera.append(botonEliminar);
 
-  // HU2 · Media ponderada y nota acumulada (HU3 y HU4 pendientes).
+  // HU2 y HU3 · Media ponderada, nota acumulada y aviso de pesos (HU4 pendiente).
   const resumen = crear('div', { clase: 'resumen', atributos: { 'aria-live': 'polite' } });
   const actualizarResumen = () => pintarResumen(resumen, asignatura);
 
