@@ -2,17 +2,19 @@
 // Todo el contenido que escribe el usuario se muestra con textContent, nunca con innerHTML,
 // para que un nombre con etiquetas HTML se vea como texto y no se ejecute.
 //
-// Estado de esta base: asignaturas y evaluaciones (HU1), media ponderada (HU2) y aviso de pesos (HU3).
-// Pendiente en el Sprint 1: nota necesaria (HU4).
+// Estado de esta base: asignaturas y evaluaciones (HU1), media ponderada (HU2), aviso de pesos (HU3) y nota necesaria (HU4).
 
 import {
   LONGITUD_MAX_NOMBRE,
+  NOTA_APROBADO,
   NOTA_MAX,
   PESO_TOTAL,
   diferenciaPesos,
   formatear,
   mediaPonderada,
   notaAcumulada,
+  notaNecesaria,
+  pesoPendiente,
   pesosSuman100,
   redondear,
   sumaPesos,
@@ -118,6 +120,46 @@ function crearDatoResumen(etiqueta, valor) {
   return grupo;
 }
 
+function crearMensajeNotaNecesaria(evaluaciones) {
+  const resultado = notaNecesaria(evaluaciones);
+  const pendienteTexto = formatearPorcentaje(pesoPendiente(evaluaciones));
+
+  switch (resultado.estado) {
+    case 'pesos-invalidos':
+      return crear('p', {
+        texto: `Cuando los pesos sumen ${PESO_TOTAL} % verás aquí la nota que necesitas para aprobar.`,
+        clase: 'mensaje mensaje-neutro',
+      });
+    case 'posible':
+      return crear('p', {
+        texto: `Para aprobar necesitas un ${formatear(resultado.nota)} de media en el ${pendienteTexto} que queda.`,
+        clase: 'mensaje mensaje-info',
+      });
+    case 'asegurada':
+      return crear('p', {
+        texto: `Ya tienes el aprobado asegurado, saques lo que saques en el ${pendienteTexto} que queda.`,
+        clase: 'mensaje mensaje-bien',
+      });
+    case 'imposible':
+      return crear('p', {
+        texto: `Ya no es posible llegar al ${NOTA_APROBADO}: haría falta un ${formatear(resultado.nota)} de media en el ${pendienteTexto} que queda.`,
+        clase: 'mensaje mensaje-mal',
+      });
+    case 'aprobada':
+      return crear('p', {
+        texto: `Asignatura aprobada con un ${formatear(resultado.nota)}.`,
+        clase: 'mensaje mensaje-bien',
+      });
+    case 'suspensa':
+      return crear('p', {
+        texto: `Asignatura suspensa con un ${formatear(resultado.nota)}.`,
+        clase: 'mensaje mensaje-mal',
+      });
+    default:
+      return null;
+  }
+}
+
 function pintarResumen(contenedor, asignatura) {
   if (asignatura.evaluaciones.length === 0) {
     contenedor.replaceChildren();
@@ -148,25 +190,28 @@ function pintarResumen(contenedor, asignatura) {
     crearDatoResumen('Suma de pesos', formatearPorcentaje(totalPesos)),
   );
 
-  if (pesosCompletos) {
-    contenedor.replaceChildren(listaDatos);
-    return;
+  const elementos = [listaDatos];
+
+  if (!pesosCompletos) {
+    const diferencia = diferenciaPesos(asignatura.evaluaciones);
+    const sumaTexto = formatearPorcentaje(totalPesos);
+    const diferenciaTexto = formatearPorcentaje(Math.abs(diferencia));
+    const textoAviso =
+      diferencia > 0 || (diferencia === 0 && totalPesos < PESO_TOTAL)
+        ? `Los pesos suman ${sumaTexto}: falta un ${diferenciaTexto} por repartir para llegar al ${PESO_TOTAL} %.`
+        : `Los pesos suman ${sumaTexto}: sobra un ${diferenciaTexto} respecto al ${PESO_TOTAL} %.`;
+
+    const avisoPesos = crear('p', {
+      texto: textoAviso,
+      clase: 'mensaje mensaje-aviso',
+    });
+    elementos.push(avisoPesos);
   }
 
-  const diferencia = diferenciaPesos(asignatura.evaluaciones);
-  const sumaTexto = formatearPorcentaje(totalPesos);
-  const diferenciaTexto = formatearPorcentaje(Math.abs(diferencia));
-  const textoAviso =
-    diferencia > 0 || (diferencia === 0 && totalPesos < PESO_TOTAL)
-      ? `Los pesos suman ${sumaTexto}: falta un ${diferenciaTexto} por repartir para llegar al ${PESO_TOTAL} %.`
-      : `Los pesos suman ${sumaTexto}: sobra un ${diferenciaTexto} respecto al ${PESO_TOTAL} %.`;
+  const mensajeNota = crearMensajeNotaNecesaria(asignatura.evaluaciones);
+  if (mensajeNota) elementos.push(mensajeNota);
 
-  const avisoPesos = crear('p', {
-    texto: textoAviso,
-    clase: 'mensaje mensaje-aviso',
-  });
-
-  contenedor.replaceChildren(listaDatos, avisoPesos);
+  contenedor.replaceChildren(...elementos);
 }
 
 // ---------------------------------------------------------------------------
@@ -448,7 +493,7 @@ function crearTarjeta(asignatura) {
   botonEliminar.addEventListener('click', () => eliminarAsignatura(asignatura.id));
   cabecera.append(botonEliminar);
 
-  // HU2 y HU3 · Media ponderada, nota acumulada y aviso de pesos (HU4 pendiente).
+  // HU2, HU3 y HU4 · Media ponderada, nota acumulada, aviso de pesos y nota necesaria.
   const resumen = crear('div', { clase: 'resumen', atributos: { 'aria-live': 'polite' } });
   const actualizarResumen = () => pintarResumen(resumen, asignatura);
 

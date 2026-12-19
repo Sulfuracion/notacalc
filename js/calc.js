@@ -12,6 +12,7 @@ export const NOTA_APROBADO = 5;
 export const PESO_TOTAL = 100;
 export const LONGITUD_MAX_NOMBRE = 60;
 const TOLERANCIA_PESOS = 0.000001;
+const TOLERANCIA_NOTA = 0.000001;
 
 // ---------------------------------------------------------------------------
 // Base · Entrada de datos
@@ -173,6 +174,60 @@ export function diferenciaPesos(evaluaciones) {
 }
 
 // ---------------------------------------------------------------------------
-// Pendiente · Sprint 1
+// HU4 · Nota necesaria para aprobar
 // ---------------------------------------------------------------------------
-// HU4 · pesoPendiente, redondearArriba y notaNecesaria
+
+/** Suma los pesos de las evaluaciones que todavía no tienen nota. */
+export function pesoPendiente(evaluaciones) {
+  if (!Array.isArray(evaluaciones)) return 0;
+  let total = 0;
+  for (const evaluacion of evaluaciones) {
+    if (!tienePesoValido(evaluacion) || estaCalificada(evaluacion)) continue;
+    total += evaluacion.peso;
+  }
+  return total;
+}
+
+/**
+ * Redondea siempre hacia arriba al número de decimales indicado,
+ * evitando que un error de coma flotante suba un valor exacto.
+ */
+export function redondearArriba(valor, decimales = 2) {
+  const factor = 10 ** decimales;
+  const escalado = Number((valor * factor).toFixed(8));
+  const resultado = Math.ceil(escalado) / factor;
+  return resultado === 0 ? 0 : resultado;
+}
+
+/**
+ * Calcula qué nota media hace falta en lo pendiente para llegar al objetivo.
+ * Devuelve { estado, nota }.
+ */
+export function notaNecesaria(evaluaciones, objetivo = NOTA_APROBADO) {
+  if (!pesosSuman100(evaluaciones)) {
+    return { estado: 'pesos-invalidos', nota: null };
+  }
+
+  const pendiente = pesoPendiente(evaluaciones);
+  const acumulada = notaAcumulada(evaluaciones);
+
+  if (pendiente <= TOLERANCIA_PESOS) {
+    const notaFinal = redondear(acumulada, 2);
+    if (notaFinal + TOLERANCIA_NOTA >= objetivo) {
+      return { estado: 'aprobada', nota: notaFinal };
+    }
+    return { estado: 'suspensa', nota: notaFinal };
+  }
+
+  const necesaria = ((objetivo - acumulada) * PESO_TOTAL) / pendiente;
+
+  if (necesaria <= TOLERANCIA_NOTA) {
+    return { estado: 'asegurada', nota: 0 };
+  }
+
+  if (necesaria > NOTA_MAX + TOLERANCIA_NOTA) {
+    return { estado: 'imposible', nota: redondearArriba(necesaria) };
+  }
+
+  return { estado: 'posible', nota: Math.min(NOTA_MAX, redondearArriba(necesaria)) };
+}
