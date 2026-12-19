@@ -87,8 +87,54 @@ export function validarNota(texto) {
 }
 
 // ---------------------------------------------------------------------------
+// HU2 · Media ponderada y nota acumulada
+// ---------------------------------------------------------------------------
+
+function estaCalificada(evaluacion) {
+  return (
+    evaluacion !== null &&
+    typeof evaluacion === 'object' &&
+    typeof evaluacion.nota === 'number' &&
+    Number.isFinite(evaluacion.nota) &&
+    typeof evaluacion.peso === 'number' &&
+    Number.isFinite(evaluacion.peso) &&
+    evaluacion.peso > 0
+  );
+}
+
+/**
+ * Calcula la media ponderada contando solo las evaluaciones con nota.
+ * Devuelve null si no hay ninguna evaluación calificada (0 cuenta como nota).
+ */
+export function mediaPonderada(evaluaciones) {
+  if (!Array.isArray(evaluaciones)) return null;
+  let sumaPonderada = 0;
+  let sumaPesos = 0;
+  for (const evaluacion of evaluaciones) {
+    if (!estaCalificada(evaluacion)) continue;
+    sumaPonderada += evaluacion.nota * evaluacion.peso;
+    sumaPesos += evaluacion.peso;
+  }
+  if (sumaPesos === 0) return null;
+  return sumaPonderada / sumaPesos;
+}
+
+/**
+ * Calcula la nota acumulada sobre 10 contando solo las evaluaciones con nota.
+ * Devuelve 0 si todavía no hay ninguna evaluación calificada.
+ */
+export function notaAcumulada(evaluaciones) {
+  if (!Array.isArray(evaluaciones)) return 0;
+  let sumaPonderada = 0;
+  for (const evaluacion of evaluaciones) {
+    if (!estaCalificada(evaluacion)) continue;
+    sumaPonderada += evaluacion.nota * evaluacion.peso;
+  }
+  return sumaPonderada / PESO_TOTAL;
+}
+
+// ---------------------------------------------------------------------------
 // Pendiente · Sprint 1
 // ---------------------------------------------------------------------------
-// HU2 · mediaPonderada y notaAcumulada
 // HU3 · sumaPesos, pesosSuman100 y diferenciaPesos
 // HU4 · pesoPendiente, redondearArriba y notaNecesaria

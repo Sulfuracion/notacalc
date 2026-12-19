@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   formatear,
+  mediaPonderada,
+  notaAcumulada,
   parseNumero,
   redondear,
   validarNombre,
@@ -111,5 +113,60 @@ describe('HU1 · validarNota', () => {
       expect(typeof resultado.error).toBe('string');
       expect(resultado.error.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('HU2 · mediaPonderada', () => {
+  it('calcula la media ponderada cuando todas las evaluaciones tienen nota', () => {
+    expect(mediaPonderada([
+      { peso: 40, nota: 6 },
+      { peso: 60, nota: 8 },
+    ])).toBeCloseTo(7.2);
+
+    expect(mediaPonderada([
+      { peso: 50, nota: 4 },
+      { peso: 50, nota: 9 },
+    ])).toBeCloseTo(6.5);
+  });
+
+  it('ignora las evaluaciones pendientes (nota null)', () => {
+    expect(mediaPonderada([
+      { peso: 20, nota: 8 },
+      { peso: 30, nota: 6 },
+      { peso: 50, nota: null },
+    ])).toBeCloseTo(6.8);
+  });
+
+  it('devuelve null si no hay evaluaciones o ninguna tiene nota', () => {
+    expect(mediaPonderada([])).toBeNull();
+    expect(mediaPonderada([
+      { peso: 40, nota: null },
+      { peso: 60, nota: null },
+    ])).toBeNull();
+  });
+
+  it('cuenta una nota de 0 como calificada', () => {
+    expect(mediaPonderada([
+      { peso: 50, nota: 0 },
+      { peso: 50, nota: 10 },
+    ])).toBeCloseTo(5);
+  });
+});
+
+describe('HU2 · notaAcumulada', () => {
+  it('calcula los puntos conseguidos sobre 10 ignorando las pendientes', () => {
+    expect(notaAcumulada([
+      { peso: 20, nota: 8 },
+      { peso: 30, nota: 6 },
+      { peso: 50, nota: null },
+    ])).toBeCloseTo(3.4);
+  });
+
+  it('devuelve 0 si no hay evaluaciones o ninguna tiene nota', () => {
+    expect(notaAcumulada([])).toBe(0);
+    expect(notaAcumulada([
+      { peso: 40, nota: null },
+      { peso: 60, nota: null },
+    ])).toBe(0);
   });
 });

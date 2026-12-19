@@ -2,11 +2,15 @@
 // Todo el contenido que escribe el usuario se muestra con textContent, nunca con innerHTML,
 // para que un nombre con etiquetas HTML se vea como texto y no se ejecute.
 //
-// Estado de esta base: se pueden añadir y eliminar asignaturas y evaluaciones (HU1).
-// Pendiente en el Sprint 1: media (HU2), aviso de pesos (HU3) y nota necesaria (HU4).
+// Estado de esta base: asignaturas y evaluaciones (HU1) y media ponderada al instante (HU2).
+// Pendiente en el Sprint 1: aviso de pesos (HU3) y nota necesaria (HU4).
 
 import {
   LONGITUD_MAX_NOMBRE,
+  NOTA_MAX,
+  formatear,
+  mediaPonderada,
+  notaAcumulada,
   validarNombre,
   validarNota,
   validarPeso,
@@ -91,6 +95,43 @@ function pintarLista() {
 }
 
 // ---------------------------------------------------------------------------
+// Resumen
+// ---------------------------------------------------------------------------
+
+function crearDatoResumen(etiqueta, valor) {
+  const grupo = crear('div');
+  grupo.append(
+    crear('dt', { texto: etiqueta }),
+    crear('dd', { texto: valor }),
+  );
+  return grupo;
+}
+
+function pintarResumen(contenedor, asignatura) {
+  if (asignatura.evaluaciones.length === 0) {
+    contenedor.replaceChildren();
+    return;
+  }
+
+  const media = mediaPonderada(asignatura.evaluaciones);
+  const acumulada = notaAcumulada(asignatura.evaluaciones);
+
+  const listaDatos = crear('dl', { clase: 'datos' });
+  listaDatos.append(
+    crearDatoResumen(
+      'Media ponderada',
+      media === null ? 'Sin notas todavía' : formatear(media),
+    ),
+    crearDatoResumen(
+      'Nota acumulada',
+      `${formatear(acumulada)} de ${NOTA_MAX}`,
+    ),
+  );
+
+  contenedor.replaceChildren(listaDatos);
+}
+
+// ---------------------------------------------------------------------------
 // Evaluaciones
 // ---------------------------------------------------------------------------
 
@@ -104,7 +145,7 @@ function eliminarEvaluacion(idAsignatura, idEvaluacion) {
   document.querySelector(`#eval-nombre-${idAsignatura}`)?.focus();
 }
 
-function crearFilaEvaluacion(asignatura, evaluacion) {
+function crearFilaEvaluacion(asignatura, evaluacion, alCambiarNota) {
   const fila = crear('tr');
   const idCampoNota = `nota-${evaluacion.id}`;
   const idErrorNota = `error-nota-${evaluacion.id}`;
@@ -148,6 +189,22 @@ function crearFilaEvaluacion(asignatura, evaluacion) {
     }
   });
 
+  inputNota.addEventListener('input', () => {
+    if (/^\d+[.,]$/.test(inputNota.value.trim())) return;
+    const resultado = validarNota(inputNota.value);
+    if (!resultado.ok) {
+      inputNota.setAttribute('aria-invalid', 'true');
+      inputNota.setAttribute('aria-describedby', idErrorNota);
+      mostrarError(errorNota, resultado.error);
+      return;
+    }
+    inputNota.removeAttribute('aria-invalid');
+    inputNota.removeAttribute('aria-describedby');
+    ocultarError(errorNota);
+    evaluacion.nota = resultado.valor;
+    alCambiarNota();
+  });
+
   inputNota.addEventListener('change', () => {
     const resultado = validarNota(inputNota.value);
     if (!resultado.ok) {
@@ -161,6 +218,7 @@ function crearFilaEvaluacion(asignatura, evaluacion) {
     ocultarError(errorNota);
     evaluacion.nota = resultado.valor;
     inputNota.value = resultado.valor === null ? '' : formatearNumeroEntrada(resultado.valor);
+    alCambiarNota();
   });
 
   celdaNota.append(etiquetaNota, inputNota, errorNota);
@@ -181,7 +239,7 @@ function crearFilaEvaluacion(asignatura, evaluacion) {
   return fila;
 }
 
-function crearTablaEvaluaciones(asignatura) {
+function crearTablaEvaluaciones(asignatura, alCambiarNota) {
   const contenedor = crear('div', { clase: 'tabla-contenedor' });
   if (asignatura.evaluaciones.length === 0) {
     contenedor.append(crear('p', {
@@ -206,7 +264,9 @@ function crearTablaEvaluaciones(asignatura) {
 
   const cuerpoTabla = crear('tbody');
   cuerpoTabla.append(
-    ...asignatura.evaluaciones.map((evaluacion) => crearFilaEvaluacion(asignatura, evaluacion)),
+    ...asignatura.evaluaciones.map((evaluacion) =>
+      crearFilaEvaluacion(asignatura, evaluacion, alCambiarNota),
+    ),
   );
 
   tabla.append(cabeceraTabla, cuerpoTabla);
@@ -350,11 +410,13 @@ function crearTarjeta(asignatura) {
   botonEliminar.addEventListener('click', () => eliminarAsignatura(asignatura.id));
   cabecera.append(botonEliminar);
 
-  const contenedorTabla = crearTablaEvaluaciones(asignatura);
-  const formularioEvaluacion = crearFormularioEvaluacion(asignatura);
-
-  // HU2, HU3 y HU4 · Aquí irán la media, el aviso de pesos y la nota necesaria.
+  // HU2 · Media ponderada y nota acumulada (HU3 y HU4 pendientes).
   const resumen = crear('div', { clase: 'resumen', atributos: { 'aria-live': 'polite' } });
+  const actualizarResumen = () => pintarResumen(resumen, asignatura);
+
+  const contenedorTabla = crearTablaEvaluaciones(asignatura, actualizarResumen);
+  const formularioEvaluacion = crearFormularioEvaluacion(asignatura);
+  actualizarResumen();
 
   tarjeta.append(cabecera, contenedorTabla, formularioEvaluacion, resumen);
   return tarjeta;
