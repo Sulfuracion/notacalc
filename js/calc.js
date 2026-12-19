@@ -11,6 +11,7 @@ export const NOTA_MAX = 10;
 export const NOTA_APROBADO = 5;
 export const PESO_TOTAL = 100;
 export const LONGITUD_MAX_NOMBRE = 60;
+const TOLERANCIA_PESOS = 0.000001;
 
 // ---------------------------------------------------------------------------
 // Base · Entrada de datos
@@ -90,15 +91,21 @@ export function validarNota(texto) {
 // HU2 · Media ponderada y nota acumulada
 // ---------------------------------------------------------------------------
 
-function estaCalificada(evaluacion) {
+function tienePesoValido(evaluacion) {
   return (
     evaluacion !== null &&
     typeof evaluacion === 'object' &&
-    typeof evaluacion.nota === 'number' &&
-    Number.isFinite(evaluacion.nota) &&
     typeof evaluacion.peso === 'number' &&
     Number.isFinite(evaluacion.peso) &&
     evaluacion.peso > 0
+  );
+}
+
+function estaCalificada(evaluacion) {
+  return (
+    tienePesoValido(evaluacion) &&
+    typeof evaluacion.nota === 'number' &&
+    Number.isFinite(evaluacion.nota)
   );
 }
 
@@ -108,15 +115,14 @@ function estaCalificada(evaluacion) {
  */
 export function mediaPonderada(evaluaciones) {
   if (!Array.isArray(evaluaciones)) return null;
+  const calificadas = evaluaciones.filter(estaCalificada);
+  const totalPesos = sumaPesos(calificadas);
+  if (totalPesos === 0) return null;
   let sumaPonderada = 0;
-  let sumaPesos = 0;
-  for (const evaluacion of evaluaciones) {
-    if (!estaCalificada(evaluacion)) continue;
+  for (const evaluacion of calificadas) {
     sumaPonderada += evaluacion.nota * evaluacion.peso;
-    sumaPesos += evaluacion.peso;
   }
-  if (sumaPesos === 0) return null;
-  return sumaPonderada / sumaPesos;
+  return sumaPonderada / totalPesos;
 }
 
 /**
@@ -134,7 +140,39 @@ export function notaAcumulada(evaluaciones) {
 }
 
 // ---------------------------------------------------------------------------
+// HU3 · Comprobación de pesos
+// ---------------------------------------------------------------------------
+
+/** Suma los pesos de todas las evaluaciones. Con una lista vacía devuelve 0. */
+export function sumaPesos(evaluaciones) {
+  if (!Array.isArray(evaluaciones)) return 0;
+  let total = 0;
+  for (const evaluacion of evaluaciones) {
+    if (!tienePesoValido(evaluacion)) continue;
+    total += evaluacion.peso;
+  }
+  return total;
+}
+
+/**
+ * Comprueba si los pesos suman 100 % con tolerancia para decimales.
+ * Con una lista vacía devuelve false.
+ */
+export function pesosSuman100(evaluaciones) {
+  if (!Array.isArray(evaluaciones) || evaluaciones.length === 0) return false;
+  return Math.abs(sumaPesos(evaluaciones) - PESO_TOTAL) <= TOLERANCIA_PESOS;
+}
+
+/**
+ * Devuelve 100 menos la suma de los pesos, redondeado a dos decimales.
+ * Positivo si falta peso por repartir y negativo si sobra.
+ */
+export function diferenciaPesos(evaluaciones) {
+  const diferencia = redondear(PESO_TOTAL - sumaPesos(evaluaciones), 2);
+  return diferencia === 0 ? 0 : diferencia;
+}
+
+// ---------------------------------------------------------------------------
 // Pendiente · Sprint 1
 // ---------------------------------------------------------------------------
-// HU3 · sumaPesos, pesosSuman100 y diferenciaPesos
 // HU4 · pesoPendiente, redondearArriba y notaNecesaria

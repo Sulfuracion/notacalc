@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  diferenciaPesos,
   formatear,
   mediaPonderada,
   notaAcumulada,
   parseNumero,
+  pesosSuman100,
   redondear,
+  sumaPesos,
   validarNombre,
   validarNota,
   validarPeso,
@@ -165,6 +168,85 @@ describe('HU2 · notaAcumulada', () => {
   it('devuelve 0 si no hay evaluaciones o ninguna tiene nota', () => {
     expect(notaAcumulada([])).toBe(0);
     expect(notaAcumulada([
+      { peso: 40, nota: null },
+      { peso: 60, nota: null },
+    ])).toBe(0);
+  });
+});
+
+describe('HU3 · sumaPesos', () => {
+  it('devuelve 0 con una lista vacía', () => {
+    expect(sumaPesos([])).toBe(0);
+  });
+
+  it('suma los pesos de todas las evaluaciones', () => {
+    expect(sumaPesos([
+      { peso: 40, nota: null },
+      { peso: 35.5, nota: null },
+    ])).toBe(75.5);
+  });
+});
+
+describe('HU3 · pesosSuman100', () => {
+  it('devuelve true cuando los pesos suman 100 (con tolerancia para decimales)', () => {
+    expect(pesosSuman100([
+      { peso: 40, nota: null },
+      { peso: 60, nota: null },
+    ])).toBe(true);
+
+    expect(pesosSuman100([
+      { peso: 33.33, nota: null },
+      { peso: 33.33, nota: null },
+      { peso: 33.34, nota: null },
+    ])).toBe(true);
+
+    expect(pesosSuman100([
+      { peso: 10, nota: null },
+      { peso: 20, nota: null },
+      { peso: 70, nota: null },
+    ])).toBe(true);
+  });
+
+  it('devuelve false con lista vacía o cuando no suman 100', () => {
+    expect(pesosSuman100([])).toBe(false);
+
+    expect(pesosSuman100([
+      { peso: 40, nota: null },
+      { peso: 40, nota: null },
+    ])).toBe(false);
+
+    expect(pesosSuman100([
+      { peso: 60, nota: null },
+      { peso: 60, nota: null },
+    ])).toBe(false);
+
+    expect(pesosSuman100([
+      { peso: 33.3, nota: null },
+      { peso: 33.3, nota: null },
+      { peso: 33.3, nota: null },
+    ])).toBe(false);
+  });
+});
+
+describe('HU3 · diferenciaPesos', () => {
+  it('devuelve 100 menos la suma redondeada a dos decimales', () => {
+    expect(diferenciaPesos([
+      { peso: 40, nota: null },
+      { peso: 40, nota: null },
+    ])).toBe(20);
+
+    expect(diferenciaPesos([
+      { peso: 60, nota: null },
+      { peso: 60, nota: null },
+    ])).toBe(-20);
+
+    expect(diferenciaPesos([
+      { peso: 33.3, nota: null },
+      { peso: 33.3, nota: null },
+      { peso: 33.3, nota: null },
+    ])).toBe(0.1);
+
+    expect(diferenciaPesos([
       { peso: 40, nota: null },
       { peso: 60, nota: null },
     ])).toBe(0);
