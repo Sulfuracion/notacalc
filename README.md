@@ -2,7 +2,7 @@
 
 Calculadora web de notas ponderadas. Práctica de gestión ágil con Scrum de la asignatura Gestión de proyectos (Grado en Ingeniería Informática, 3er curso online).
 
-- **Aplicación publicada:** pendiente (HU5)
+- **Aplicación publicada:** https://sulfuracion.github.io/notacalc/
 - **Tablero del proyecto (Product Backlog y sprints):** https://github.com/users/Sulfuracion/projects/6
 
 ## Product Goal
@@ -11,7 +11,17 @@ Que un estudiante sepa en segundos su media y qué nota necesita para aprobar.
 
 ## Sprint actual
 
-_El Sprint Goal se escribe aquí durante el Sprint Planning._
+**Sprint 1 (v0.1 · MVP):** Publicar una primera versión funcional de NotaCalc en una URL pública donde un estudiante pueda añadir asignaturas y evaluaciones, ver su media ponderada al instante, recibir un aviso si los pesos no suman 100 % y saber qué nota necesita para aprobar.
+
+## Qué hace la versión 0.1
+
+- **HU1:** Permite añadir asignaturas y evaluaciones con su peso y nota opcional, editar notas y eliminar elementos, validando los datos y admitiendo coma o punto decimal.
+- **HU2:** Calcula y muestra al instante la media ponderada y la nota acumulada con dos decimales y coma decimal.
+- **HU3:** Muestra la suma de pesos de cada asignatura y avisa de cuánto falta o sobra cuando no suman 100 %.
+- **HU4:** Indica la nota media necesaria en lo pendiente para aprobar (redondeada hacia arriba), o avisa si el aprobado ya está asegurado, es imposible o todo está calificado.
+- **HU5:** Está publicada en una URL pública en GitHub Pages para usarla desde cualquier navegador sin instalar nada.
+
+En esta versión los datos se mantienen solo mientras la página está abierta, porque el guardado en el navegador corresponde a la HU6.
 
 ## Punto de partida del Sprint 1
 
