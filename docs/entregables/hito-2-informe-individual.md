@@ -4,7 +4,7 @@
 - **Asignatura:** Gestión de proyectos · Grado en Ingeniería Informática, 3.er curso (online) · Universidad de Burgos
 - **Proyecto / Repositorio:** NotaCalc — https://github.com/Sulfuracion/notacalc
 - **Aplicación publicada:** https://sulfuracion.github.io/notacalc/
-- **Fecha:** `[Completar: fecha de entrega]`
+- **Fecha:** 20 de diciembre de 2026
 
 ---
 
@@ -21,7 +21,7 @@ Al desarrollarse la actividad de forma individual, mi aportación cubre los tres
 - Configuré el marco de trabajo en el repositorio: plantillas de historias, feedback, pull requests (con *Definition of Done*) y las 5 plantillas de eventos en `docs/plantillas/`.
 - Creé y enlacé el tablero de [GitHub Projects](https://github.com/users/Sulfuracion/projects/6) y el issue [`#9 · Sprint 1 · Dailies`](https://github.com/Sulfuracion/notacalc/issues/9).
 - Documenté las actas del Sprint 1 (`planning.md`, `review.md`, `retro.md` y `planning-siguiente-sprint.md`), identifiqué riesgos propios de trabajar en solitario (mezcla de roles, falta de revisión por pares, concentración temporal) y definí acciones de mejora medibles para el Sprint 2.
-- `[Completar: referencias a las convocatorias enviadas a dseto@ubu.es y capturas de la daily publicada]`
+- En el Sprint 1 no se enviaron convocatorias a `dseto@ubu.es`; el seguimiento se realizó de forma asíncrona en el repositorio (actas e issue `#9`).
 
 ### Como Developer (`Dev`)
 - Construí una base sencilla y mantenible en HTML/CSS/JS sin backend ni dependencias innecesarias, cuidando la seguridad (validación estricta, uso exclusivo de `textContent` sin `innerHTML` y `Content-Security-Policy`).
@@ -41,7 +41,9 @@ Al desarrollarse la actividad de forma individual, mi aportación cubre los tres
 ### Lo que me ha costado y mis autocríticas honestas
 - **Simular Scrum en solitario tiene un límite evidente:** cuando no hay otras personas, la *Daily Scrum* y la negociación entre `PO` y `Dev` pierden fricción real. Si yo mismo defino el criterio de aceptación y yo mismo lo pruebo, existe el riesgo de no cuestionar mis propias suposiciones.
 - **No distribuí bien el tiempo ni la documentación en vivo:** toda la implementación del Sprint 1 se concentró entre el 18 y el 20 de diciembre (~2 días) en vez de repartirse a lo largo de la semana, dejé sin usar en su momento el issue `#9` de dailies y fusioné varias PRs sin actualizar todas sus casillas posteriores al merge. Es exactamente el tipo de fallo de disciplina que una retrospectiva honesta debería sacar a la luz.
-- `[Completar: añadir cualquier reflexión personal propia sobre tus dificultades concretas, gestión del tiempo con otras asignaturas o experiencia con Git/GitHub]`
+- **No convoqué al profesor (`dseto@ubu.es`) a ninguna reunión del Sprint 1:** aunque el enunciado lo pide expresamente, llevé todo el sprint de forma asíncrona en GitHub. Es una carencia clara que me impidió recibir feedback externo durante la Review y que corregiría en el Sprint 2 enviando convocatoria previa para la Sprint Review y el Planning.
+- **Desvío de estimación (`14 h` estimadas frente a `21 h` reales, `+50 %`):** recogen el esfuerzo total del Sprint 1 (incluido trabajo previo de diseño y pruebas en local antes de subir cada rama). Sin consenso de equipo subestimé los casos límite, las pruebas unitarias y el tiempo de despliegue y documentación; al recalibrar a ~`1,9 h/SP`, los `7 SP` del Sprint 2 se planifican de forma más realista (`13–14 h`).
+- **Experiencia previa y alcance técnico:** contar con base previa en JavaScript, DOM, Git y Vitest (proyecto de fin de ciclo de DAM) facilitó elegir un stack ligero sin frameworks y centrarme en la metodología Scrum, aunque incluso con esa base la estimación inicial (14 h) se quedó corta al sumar casos límite, 35 tests y documentación.
 
 ### Qué me llevo para un equipo real de 5–9 personas
 - En un equipo real, la base montada aquí (issues con plantilla, tablero compartido, ramas por historia, PRs revisables, CI automático y actas ligeras en Markdown) escalaría muy bien y evitaría discusiones innecesarias sobre «cuándo está terminada una tarea».
@@ -52,5 +54,5 @@ Al desarrollarse la actividad de forma individual, mi aportación cubre los tres
 
 ## 3. Autoevaluación rápida frente al Hito 2
 
-- **Participación y proactividad:** iniciativa completa en diseño, desarrollo, pruebas, CI/CD, despliegue y trazabilidad en GitHub; pendiente completar las evidencias síncronas externas (`dseto@ubu.es` y capturas).
+- **Participación y proactividad:** iniciativa completa en diseño, desarrollo, pruebas, CI/CD, despliegue y trazabilidad en GitHub; como punto de mejora queda no haber convocado a `dseto@ubu.es` a las reuniones síncronas del Sprint 1.
 - **Actitud de mejora:** identificación transparente de las carencias reales del Sprint 1 (duración real, dailies sin comentar, checklist de PRs y ausencia de equipo) con acciones concretas para el Sprint 2.

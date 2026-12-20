@@ -1,9 +1,9 @@
 # Sprint Planning · Sprint 1
 
-- **Fecha y hora:** 2026-12-18 · `[Completar: hora exacta de la sesión]`
-- **Duración real** (timebox: 1 h): `[Completar: duración real]`
-- **Asistentes:** David Guijo Muñoz (`PO`, `SM`, `Dev`) · `[Completar: convocatoria enviada a dseto@ubu.es]`
-- **Grabación:** `[Completar: enlace a la grabación en Teams/Meet o indicar si no se grabó]`
+- **Fecha y hora:** 2026-12-18 (sesión individual asíncrona)
+- **Duración real** (timebox: 1 h): asíncrona (sin reunión síncrona)
+- **Asistentes:** David Guijo Muñoz (`PO`, `SM`, `Dev`) — sin convocatoria externa (no se invitó a `dseto@ubu.es` en este sprint)
+- **Grabación:** Sin grabación (sesión individual asíncrona)
 
 > Nota sobre la modalidad: el equipo está compuesto por una sola persona, por lo que cada bloque del planning declara explícitamente el rol activo para evitar mezclar prioridades de producto, facilitación y ejecución técnica.
 
@@ -21,8 +21,8 @@
 | [#4](https://github.com/Sulfuracion/notacalc/issues/4) HU4: Saber qué nota necesito para aprobar | 3 | `Must`. Aporta el valor diferenciador del MVP para priorizar el esfuerzo de estudio. |
 | [#5](https://github.com/Sulfuracion/notacalc/issues/5) HU5: Acceder a la app desde una URL pública | 1 | `Must`. Cierra el incremento con despliegue real en GitHub Pages y release `v0.1`. |
 
-- **Horas disponibles en el sprint:** `[Completar: horas previstas para la semana del sprint]`
-- **Margen reservado (20 %):** `[Completar: 20 % de las horas disponibles]`
+- **Horas disponibles en el sprint:** 17,5 h
+- **Margen reservado (20 %):** 3,5 h (14,0 h netas estimadas para los 11 SP)
 - **Story points comprometidos:** 11 SP (5 historias `Must`; HU6–HU8 quedan en el Product Backlog para el Sprint 2)
 
 ## 3. Cómo · rol activo: Dev

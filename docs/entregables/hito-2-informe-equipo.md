@@ -1,6 +1,6 @@
 # Hito 2 · Informe del equipo (Sprint 1 · NotaCalc)
 
-> Borrador estructurado para entregar en PDF/Word. Incluye enlaces reales al repositorio, historial verificable y marcadores `[Completar / Adjuntar captura: ...]` en los apartados que dependen de evidencias externas.
+> Borrador estructurado del informe del equipo (versión maquetada en `Hito2_Informe_Equipo_NotaCalc.pdf`). Incluye enlaces reales al repositorio, historial verificable y las capturas de evidencia en `docs/entregables/capturas/`.
 
 ---
 
@@ -31,7 +31,7 @@ Antes de iniciar el desarrollo del Sprint 1 se configuró el ecosistema definido
 - **Comunicación y reuniones:** Microsoft Teams / Google Meet para los eventos síncronos (con convocatoria al profesor `dseto@ubu.es`) y comentarios en issues/PRs de GitHub para trazabilidad asíncrona.
 - **Despliegue continuo:** GitHub Pages publicando automáticamente `main` bajo `/notacalc/`.
 
-> `[Adjuntar captura: vista del repositorio y tablero del GitHub Project]`
+> Acceso directo a evidencias: el repositorio, el historial de commits/PRs y el tablero de [GitHub Projects #6](https://github.com/users/Sulfuracion/projects/6) son verificables desde los enlaces del apartado 1.
 >
 > Captura de CI y despliegue automático: ![GitHub Actions CI y Pages](capturas/github-actions-ci.png)
 
@@ -43,15 +43,15 @@ Antes de iniciar el desarrollo del Sprint 1 se configuró el ecosistema definido
 - **Acta:** [`docs/sprint-1/planning.md`](../sprint-1/planning.md)
 - **Resultado:** Sprint Goal definido y compromiso de **11 SP** (5 historias `Must`: HU1–HU5), dejando HU6–HU8 (`7 SP`) en el backlog para el Sprint 2. Orden de ejecución técnico acordado según dependencias (`Base` → `HU1` → `HU2` → `HU3` → `HU4` → `HU5`).
 - **Evidencias:**
-  - `[Adjuntar captura: convocatoria enviada a dseto@ubu.es para el Sprint Planning]`
-  - `[Adjuntar captura / enlace: reunión o grabación del Sprint Planning]`
+  - *Convocatoria externa:* durante el Sprint 1 **no se invitó al profesor (`dseto@ubu.es`)** a reuniones síncronas; el seguimiento se realizó de forma asíncrona mediante actas e issues en el repositorio.
+  - *Grabación:* sin grabación (trabajo individual asíncrono).
 
 ### 3.2. Daily Scrum
 - **Canal:** Issue [#9 · Sprint 1 · Dailies](https://github.com/Sulfuracion/notacalc/issues/9) (etiqueta `SM`), siguiendo `docs/plantillas/daily.md`.
 - **Estado actual en GitHub:** daily del `2026-12-20` publicada ([comentario](https://github.com/Sulfuracion/notacalc/issues/9#issuecomment-7887101199)).
 - **Evidencias:**
   - Captura del issue con la daily publicada: ![Issue #9 Sprint 1 Dailies](capturas/github-issue-9-daily.png)
-  - `[Adjuntar captura: convocatoria enviada a dseto@ubu.es si se planificó síncrona]`
+  - La daily se gestionó de forma asíncrona por escrito en el propio issue `#9` (sin reunión síncrona ni invitación externa).
 
 ### 3.3. Desarrollo del incremento (`v0.1`)
 Todas las historias siguieron el ciclo `rama → commit → PR → CI en verde → merge → cierre de issue`:
@@ -68,29 +68,29 @@ Todas las historias siguieron el ciclo `rama → commit → PR → CI en verde �
 - **Evidencias:**
   - Captura de GitHub Actions en verde (CI y `pages-build-deployment`): ![GitHub Actions CI](capturas/github-actions-ci.png)
   - Captura de NotaCalc `v0.1` en GitHub Pages verificada sin errores de consola (media `7,50`, acumulada `3,00`, nota necesaria `3,34`): ![NotaCalc v0.1 en GitHub Pages](capturas/notacalc-v0.1.png)
-  - `[Adjuntar captura: gráfico de commits/ramas en GitHub o git log --graph]`
+  - Historial completo de commits, ramas y pull requests verificable en https://github.com/Sulfuracion/notacalc/pulls?q=is%3Apr+is%3Aclosed.
 
 ### 3.4. Sprint Review
 - **Acta:** [`docs/sprint-1/review.md`](../sprint-1/review.md)
 - **Resultado:** Sprint Goal cumplido al 100 % (`11/11 SP`). Release [`v0.1 · MVP`](https://github.com/Sulfuracion/notacalc/releases/tag/v0.1) etiquetada el `2026-12-20`.
-- **Feedback recibido:** `[Completar tras la reunión; enlazar issues con etiqueta feedback si procede]`
+- **Feedback recibido:** sin feedback de stakeholders externos en el Sprint 1 (no se invitó a `dseto@ubu.es` ni hubo asistentes externos); pendiente recoger feedback en el Sprint 2 mediante issues con etiqueta `feedback`.
 - **Evidencias:**
-  - `[Adjuntar captura: convocatoria enviada a dseto@ubu.es para la Sprint Review]`
-  - `[Adjuntar captura / enlace: demo de v0.1 en la reunión]`
+  - *Convocatoria externa:* no se envió invitación a `dseto@ubu.es` para la Sprint Review del Sprint 1; queda registrado como carencia a corregir en el Sprint 2 (`docs/sprint-1/retro.md`).
+  - *Grabación:* sin grabación (comprobación asíncrona sobre la URL pública; captura en `docs/entregables/capturas/notacalc-v0.1.png`).
 
 ### 3.5. Retrospectiva
 - **Acta:** [`docs/sprint-1/retro.md`](../sprint-1/retro.md)
 - **Principales hallazgos:**
   - *Funcionó bien:* rama/PR por historia, lógica pura en `js/calc.js` con tests en CI y plantillas reutilizables.
-  - *A mejorar:* repartir la ejecución a lo largo de la semana (en lugar de concentrarla entre el 18 y el 20 de diciembre), registrar las dailies durante el sprint en el issue `#9` y marcar todas las casillas de las PRs al completar la verificación post-fusión.
-- **Velocidad medida:** `11 SP` terminados de `11 SP` comprometidos.
+  - *A mejorar:* repartir la ejecución a lo largo de la semana (en lugar de concentrarla entre el 18 y el 20 de diciembre), registrar las dailies durante el sprint en el issue `#9`, marcar todas las casillas de las PRs al completar la verificación post-fusión y **convocar a `dseto@ubu.es`** a las reuniones planificadas del Sprint 2.
+- **Velocidad medida:** `11 SP` terminados de `11 SP` comprometidos (**14 h previstas frente a 21 h reales**, `+50 %`, ~`1,9 h/SP`). Estas cifras recogen el esfuerzo total del Sprint 1 (diseño en local, código, 35 tests, CI/Pages, actas y entregables); los commits/PRs de varias historias (como HU2 y HU4) se subieron en bloque tras preparar y validar el trabajo en local, lo que explica que sus marcas de tiempo en Git aparezcan muy próximas. Sirve para recalibrar el Sprint 2 (`7 SP` ≈ `13–14 h`).
 
 ### 3.6. Planning del siguiente sprint (Sprint 2)
 - **Acta:** [`docs/sprint-1/planning-siguiente-sprint.md`](../sprint-1/planning-siguiente-sprint.md)
 - **Propuesta:** Sprint Goal `v0.2` («Hacer NotaCalc persistente, cómoda en móvil y portable mediante exportación/importación en JSON») con `#6` HU6 (`2 SP`), `#7` HU7 (`2 SP`) y `#8` HU8 (`3 SP`) → **7 SP previstos** (margen de 4 SP respecto a la velocidad de 11 SP).
 - **Evidencias:**
-  - `[Adjuntar captura: convocatoria enviada a dseto@ubu.es para el Planning del Sprint 2]`
-  - `[Adjuntar captura: tablero de GitHub Projects con las historias del Sprint 2]`
+  - *Convocatoria externa:* no se envió invitación a `dseto@ubu.es` para el Planning del Sprint 2; el acta recoge la planificación propuesta para arrancar el Sprint 2.
+  - Tablero del Sprint 2 (`2026-12-21` a `2026-12-24`, `#6`–`#8` en `Todo`) verificable en https://github.com/users/Sulfuracion/projects/6.
 
 ---
 
@@ -100,10 +100,10 @@ Todas las historias siguieron el ciclo `rama → commit → PR → CI en verde �
    - Dividir el proyecto en **historias de usuario pequeñas y priorizadas** (MoSCoW) permitió centrar el Sprint 1 en un MVP real (`v0.1`) y dejar fuera con criterio funcionalidades deseables (`HU6`–`HU8`).
    - La **Definition of Done automatizada** (PR template + Vitest + GitHub Actions + Pages) evita dar una tarea por terminada «de palabra» y aporta disciplina verificable.
    - La **retrospectiva basada en hechos** detectó de inmediato desviaciones reales del proceso (concentración temporal, issue `#9` vacío y casillas sin actualizar en PRs `#10`–`#14`).
-2. **Limitaciones claras de no contar con un equipo de 5–9 personas:**
+2. **Limitaciones claras de no contar con un equipo de 5–9 personas y de la gestión asíncrona:**
    - La **Daily Scrum** pierde su función principal de sincronización y desbloqueo entre personas, quedando reducida a un registro de progreso e inspección personal.
    - No existe **negociación real entre `PO` y `Dev`** ni **revisión por pares**, por lo que la calibración de story points y el control de sesgos dependen de la autodisciplina.
-   - Sin compañeros ni usuarios finales integrados desde el principio, el feedback real tarda más en llegar y cobra mayor importancia publicar pronto (`HU5`) e invitar a stakeholders externos a la Review.
+   - En el Sprint 1 **no se invitó al profesor (`dseto@ubu.es`) a reuniones síncronas**, lo que eliminó una oportunidad valiosa de feedback externo temprano; queda documentado en la retrospectiva como mejora prioritaria para futuras iteraciones.
 3. **Valoración global:** aunque la actividad está pensada para equipos de 5 a 9 miembros, aplicar Scrum de forma rigurosa con trazabilidad en GitHub ha servido para interiorizar el ciclo completo (planificar → construir incrementalmente → verificar → desplegar → inspeccionar y adaptar).
 
 ---
@@ -126,4 +126,3 @@ Todas las historias siguieron el ciclo `rama → commit → PR → CI en verde �
 | 2026-12-20 | `Dev` | Verificación en GitHub Pages, actualización de `README.md` y release `v0.1` | Rama `hu5-url-publica` · Commit `4b94caa` · PR [`#14`](https://github.com/Sulfuracion/notacalc/pull/14) · Release [`v0.1`](https://github.com/Sulfuracion/notacalc/releases/tag/v0.1) |
 | 2026-12-20 | `SM` / `PO` | Documentación de riesgos y comunicación en `README.md` y redacción de actas del Sprint 1 | `docs/sprint-1/planning.md`, `review.md`, `retro.md`, `planning-siguiente-sprint.md` |
 | 2026-12-20 | `SM` / `Dev` | Publicación de la daily en `#9`, actualización de checklists en issues `#1`–`#5` y PRs `#10`–`#14`, verificación visual en GitHub Pages y capturas de evidencia | [Comentario en `#9`](https://github.com/Sulfuracion/notacalc/issues/9#issuecomment-7887101199) · `docs/entregables/capturas/` |
-| `[Completar]` | `SM` | Envío de convocatorias a `dseto@ubu.es` y recopilación de feedback/grabaciones | `[Adjuntar capturas]` |

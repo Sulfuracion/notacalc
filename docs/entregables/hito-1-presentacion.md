@@ -12,7 +12,7 @@
 - **Autor:** David Guijo Muñoz (`Sulfuracion`)
 - **Repositorio:** https://github.com/Sulfuracion/notacalc
 - **Tablero del proyecto:** https://github.com/users/Sulfuracion/projects/6
-- **Fecha:** `[Completar: fecha de entrega del Hito 1]`
+- **Fecha:** 20 de diciembre de 2026
 
 ---
 
