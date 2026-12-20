@@ -47,6 +47,7 @@ js/app.js                  Interfaz: formularios, tabla y resumen
 tests/calc.test.js         Tests unitarios de cada fórmula
 docs/plantillas/           Plantillas fijas de las actas de Scrum
 docs/sprint-N/             Actas rellenadas de cada sprint
+docs/entregables/          Borradores de los entregables de los Hitos 1 y 2
 .github/workflows/ci.yml   Tests automáticos en cada pull request
 .github/                   Plantillas de pull request y de issues
 ```
@@ -64,6 +65,8 @@ El equipo es una sola persona que asume las tres responsabilidades de Scrum. Par
 | Daily Scrum | Un comentario por día en el issue «Sprint N · Dailies» |
 | Sprint Review | Acta en `docs/sprint-N/review.md` y feedback en issues con la etiqueta `feedback` |
 | Retrospectiva | `docs/sprint-N/retro.md` |
+| Planning del siguiente sprint | `docs/sprint-N/planning-siguiente-sprint.md` |
+| Comunicación y reuniones | Videollamadas en Microsoft Teams / Google Meet (con convocatoria a `dseto@ubu.es` para eventos síncronos) y comentarios en issues/PRs de GitHub para comunicación asíncrona y trazabilidad |
 | Incremento | Releases del repositorio y versión publicada en GitHub Pages |
 | Definition of Done | Checklist de la plantilla de pull request y check `test` de GitHub Actions |
 
@@ -80,6 +83,15 @@ El equipo es una sola persona que asume las tres responsabilidades de Scrum. Par
 - Cada fórmula o validación tiene tests, y los tests pasan en CI.
 - Pull request con la checklist completa.
 - Versión publicada en GitHub Pages y comprobada.
+
+### Riesgos de trabajar con una sola persona y mitigación
+
+| Riesgo | Impacto | Mitigación aplicada |
+| --- | --- | --- |
+| Mezcla de roles (`PO`, `SM`, `Dev`) | Decisiones sesgadas y cambio de alcance a mitad del sprint | Cada sesión declara el rol activo y todo issue, PR o acta lleva la etiqueta correspondiente (`PO`, `SM` o `Dev`) |
+| Falta de revisión por pares | Errores lógicos o de estilo que pasan desapercibidos al autor | Ramas por historia, PR con checklist de Definition of Done, 35 tests unitarios con Vitest y check `test` automático en GitHub Actions |
+| Ausencia de feedback externo real | Construir funcionalidades que no resuelven las necesidades del usuario | Invitación al profesor (`dseto@ubu.es`) a la Sprint Review, prueba con la URL pública y canal de issues con plantilla `feedback.md` |
+| Estimación sin consenso | Story points y plazos poco calibrados o trabajo concentrado | Historia de referencia (`HU2 = 2 SP`), margen de capacidad del 20 % en el planning y contraste estimado frente a real en la retrospectiva |
 
 ## Seguridad y privacidad
 
